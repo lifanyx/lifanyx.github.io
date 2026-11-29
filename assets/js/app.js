@@ -4,7 +4,7 @@
   const save = profile.state;
   const $ = id => document.getElementById(id);
   const level = () => Math.floor(save.xp / 100) + 1;
-  const views = ['homeView', 'achievementsView'];
+  const views = ['homeView', 'achievementsView', 'aboutView'];
   function show(id) {
     views.forEach(view => $(view)?.classList.toggle('active', view === id));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -39,6 +39,16 @@
     else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + location.origin).then(() => alert('战报已复制，可以分享给朋友。'));
     else window.prompt('复制这条今日战报', text + ' ' + location.origin);
   }
+  function openLobby(event) {
+    event.preventDefault();
+    history.replaceState(null, '', '#lobby');
+    show('homeView');
+    requestAnimationFrame(() => document.getElementById('lobby').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+  document.querySelectorAll('a[href="#lobby"], a[href="#profile"]').forEach(link => link.addEventListener('click', openLobby));
+  function openAbout(event) { event.preventDefault(); history.replaceState(null, '', '#about'); show('aboutView'); }
+  document.querySelectorAll('a[href="#about"]').forEach(link => link.addEventListener('click', openAbout));
+  $('aboutBack').addEventListener('click', () => { history.replaceState(null, '', '#home'); show('homeView'); });
   $('openAchievements').addEventListener('click', event => { event.preventDefault(); history.replaceState(null, '', '#achievements'); show('achievementsView'); });
   $('openAchievementsPill').addEventListener('click', event => { event.preventDefault(); history.replaceState(null, '', '#achievements'); show('achievementsView'); });
   $('achievementsBack').addEventListener('click', () => { history.replaceState(null, '', '#home'); show('homeView'); });
@@ -49,6 +59,7 @@
     profile.save(); update();
   });
   if (location.hash === '#achievements') show('achievementsView');
+  if (location.hash === '#about') show('aboutView');
   update();
   window.addEventListener('arcade:profile-updated', update);
 })();
