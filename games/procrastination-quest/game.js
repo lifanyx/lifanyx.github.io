@@ -55,17 +55,20 @@
     const duration = Math.max(1, elapsed);
     const xp = demo ? 5 : (completed ? 20 : Math.max(5, Math.round(duration / 9)));
     const coins = demo ? 2 : Math.max(2, Math.round(duration / 18));
-    save.xp += xp; save.coins += coins; save.runs++; save.seconds += duration;
     const today = new Date().toISOString().slice(0, 10);
-    if (save.lastDay !== today) { const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10); save.streak = save.lastDay === yesterday ? save.streak + 1 : 1; save.lastDay = today; }
     const unlocked = [];
-    [['first', '迈出第一步的勇士', save.runs >= 1], ['three', '三分钟奇迹创造者', save.seconds >= 180], ['five', '小步不停歇', save.runs >= 5], ['hour', '怪兽克星', save.seconds >= 3600]].forEach(([id, name, eligible]) => { if (eligible && !save.badges.includes(id)) { save.badges.push(id); unlocked.push(name); } });
-    save.history.unshift({ task: current[1], date: today, seconds: duration, xp }); save.history = save.history.slice(0, 30); profile.save();
-    const cheers = completed ? ['哪怕只做了一点，也比刚才更靠近了。', '拖延怪兽愣住了：你居然真的开始了！', '这一小步已经记在你的冒险日志里。'] : ['开始本身就值得奖励。想停在这里，完全没问题。', '你已经打破了静止状态，今天可以到此为止。', '不需要补做，愿意开始就很了不起。'];
-    $('resultTitle').textContent = completed ? '漂亮的开局！' : '你已经迈出一步！';
+    if (!demo) {
+      save.xp += xp; save.coins += coins; save.runs++; save.seconds += duration;
+      if (save.lastDay !== today) { const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10); save.streak = save.lastDay === yesterday ? save.streak + 1 : 1; save.lastDay = today; }
+      [['first', '迈出第一步的勇士', save.runs >= 1], ['three', '三分钟奇迹创造者', save.seconds >= 180], ['five', '小步不停歇', save.runs >= 5], ['hour', '怪兽克星', save.seconds >= 3600]].forEach(([id, name, eligible]) => { if (eligible && !save.badges.includes(id)) { save.badges.push(id); unlocked.push(name); } });
+      save.history.unshift({ task: current[1], date: today, seconds: duration, xp }); save.history = save.history.slice(0, 30);
+      profile.save();
+    }
+    const cheers = demo ? ['这是一次预览，正式挑战时奖励会记入战绩。', '演示通关！正式模式下，这份奖励才会保存。'] : completed ? ['哪怕只做了一点，也比刚才更靠近了。', '拖延怪兽愣住了：你居然真的开始了！', '这一小步已经记在你的冒险日志里。'] : ['开始本身就值得奖励。想停在这里，完全没问题。', '你已经打破了静止状态，今天可以到此为止。', '不需要补做，愿意开始就很了不起。'];
+    $('resultTitle').textContent = demo ? '演示完成！' : completed ? '漂亮的开局！' : '你已经迈出一步！';
     $('resultCopy').textContent = cheers[Math.floor(Math.random() * cheers.length)];
-    $('xpLoot').textContent = `✨ +${xp} XP`; $('coinLoot').textContent = `🪙 +${coins} 金币`;
-    $('newBadges').innerHTML = unlocked.map(name => `<span class="badge">🏅 ${name}</span>`).join('') || `<span class="subtle">勇者等级 Lv.${level()} · 战利品已放入背包</span>`;
+    $('xpLoot').textContent = `✨ +${xp} XP${demo ? ' · 预览' : ''}`; $('coinLoot').textContent = `🪙 +${coins} 金币${demo ? ' · 预览' : ''}`;
+    $('newBadges').innerHTML = unlocked.map(name => `<span class="badge">🏅 ${name}</span>`).join('') || `<span class="subtle">${demo ? '演示奖励不计入战绩' : `勇者等级 Lv.${level()} · 战利品已放入背包`}</span>`;
     show('resultView'); if (completed) confetti();
   }
   function openGame() { activeCategory = '全部'; renderCategories(); draw(); show('gameView'); }
