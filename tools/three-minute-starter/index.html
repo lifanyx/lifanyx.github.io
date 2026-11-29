@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#161b25">
+  <meta name="description" content="把卡住的事情拆成一个现在就能开始的三分钟小动作。">
+  <title>3 分钟起步助手 · 小步街机</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧭%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="tool.css">
+</head>
+<body data-theme="arcade">
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../../index.html"><span class="brand-mark">▶</span>小步街机</a>
+      <nav class="navlinks"><a href="../../index.html#lobby">全部游戏</a><a href="../../index.html#tools">小工具</a><a href="../../index.html#achievements">我的战绩</a></nav>
+      <button class="theme-btn" id="themeToggle" type="button" title="切换页面风格">🎨 <span id="themeName">像素街机</span></button>
+    </div>
+  </header>
+  <main class="starter-shell wrap">
+    <a class="back" href="../../index.html#tools">← 回到大厅</a>
+    <header class="starter-intro">
+      <div class="eyebrow">TINY STEP PLANNER · 01</div>
+      <h1>先别想着做完，<em>只找第一步。</em></h1>
+      <p class="lead">写下现在卡住的事。我会用简单规则帮你把它缩小成一个三分钟内能开始的动作。</p>
+    </header>
+    <form class="challenge-panel starter-form" id="starterForm">
+      <label for="stuckTask">你现在卡在哪件事上？</label>
+      <textarea id="stuckTask" maxlength="100" rows="3" placeholder="例如：准备英语考试、整理房间、开始写周报……" required></textarea>
+      <div class="starter-form-meta"><span class="subtle">最多 100 字 · 内容只在本页处理</span><span class="subtle" id="charCount">0 / 100</span></div>
+      <div class="starter-examples" aria-label="试试这些例子">
+        <button type="button" class="starter-chip" data-example="准备英语考试">准备英语考试</button>
+        <button type="button" class="starter-chip" data-example="整理书桌">整理书桌</button>
+        <button type="button" class="starter-chip" data-example="开始写周报">开始写周报</button>
+      </div>
+      <button class="primary starter-submit" type="submit">帮我拆成第一步 <span aria-hidden="true">↘</span></button>
+    </form>
+    <section class="challenge-panel step-result" id="stepResult" aria-live="polite" hidden>
+      <div class="eyebrow">YOUR FIRST MOVE</div>
+      <h2>这件事的第一步</h2>
+      <p class="step-context" id="stepContext"></p>
+      <div class="step-card"><span aria-hidden="true">✦</span><strong id="stepText"></strong></div>
+      <p class="step-note">三分钟就够了。做到这里，想停下也完全可以。</p>
+      <div class="step-actions">
+        <button type="button" class="ghost" id="anotherStep">换一个小步骤</button>
+        <button type="button" class="ghost" id="copyStep">复制这一步</button>
+        <a class="primary" id="playStep" href="../../games/procrastination-quest/">去讨伐怪兽 →</a>
+      </div>
+      <p class="step-status" id="stepStatus" role="status" aria-live="polite"></p>
+    </section>
+    <p class="starter-footnote">不用登录，也不会上传你输入的内容。这个版本用预设规则生成建议，不调用 AI。</p>
+  </main>
+  <footer class="footer starter-footer"><div class="wrap"><a href="../../index.html">小步街机</a><a href="../../privacy.html">隐私政策</a></div></footer>
+  <script src="../../assets/js/profile-store.js"></script>
+  <script src="tool.js"></script>
+</body>
+</html>

@@ -29,6 +29,12 @@
       $('categoryTabs').appendChild(button);
     });
   }
+  function setCustomTask(text) {
+    current = ['自定义悬赏', text];
+    $('taskEmoji').textContent = '🎯';
+    $('taskText').textContent = text;
+    $('taskCategory').textContent = '悬赏分类 · 自定义';
+  }
   function updateTimer() {
     const minutes = String(Math.floor(remaining / 60)).padStart(2, '0');
     const seconds = String(remaining % 60).padStart(2, '0');
@@ -75,12 +81,20 @@
   $('navLevel').textContent = 'Lv.' + level(); document.body.dataset.theme = save.theme || 'arcade';
   $('backHome').addEventListener('click', () => { location.href = '../../index.html'; });
   $('drawTask').addEventListener('click', draw);
-  $('setCustom').addEventListener('click', () => { const text = $('customTask').value.trim(); if (!text) { $('customTask').focus(); return; } current = ['自定义悬赏', text]; $('taskEmoji').textContent = '🎯'; $('taskText').textContent = text; $('taskCategory').textContent = '悬赏分类 · 自定义'; $('customTask').value = ''; });
+  $('setCustom').addEventListener('click', () => { const text = $('customTask').value.trim(); if (!text) { $('customTask').focus(); return; } setCustomTask(text); $('customTask').value = ''; });
   $('customTask').addEventListener('keydown', event => { if (event.key === 'Enter') $('setCustom').click(); });
   $('startReal').addEventListener('click', () => start(180, false)); $('startDemo').addEventListener('click', () => start(5, true));
   $('pauseTimer').addEventListener('click', () => { paused = !paused; $('pauseTimer').textContent = paused ? '继续挑战' : '暂停一下'; $('timerMeta').textContent = paused ? '暂停不扣分，慢慢来。' : '继续你的三分钟小行动。'; });
   $('finishEarly').addEventListener('click', () => finish(false));
   $('quitTimer').addEventListener('click', () => { clearInterval(timer); show('gameView'); });
   $('again').addEventListener('click', () => start(180, false)); $('homeAfter').addEventListener('click', () => { location.href = '../../index.html'; });
-  renderCategories(); draw(); show('gameView');
+  renderCategories(); draw();
+  let incomingTask = '';
+  try {
+    incomingTask = sessionStorage.getItem('tinyArcade.pendingTask.v1') || '';
+    sessionStorage.removeItem('tinyArcade.pendingTask.v1');
+  } catch {}
+  incomingTask = incomingTask.trim().slice(0, 100);
+  if (incomingTask) setCustomTask(incomingTask);
+  show('gameView');
 })();
