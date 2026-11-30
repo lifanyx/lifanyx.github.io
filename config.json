@@ -1,0 +1,48 @@
+{
+    "3468170749": true,
+    "itemlist": [
+        {
+            "appId": "id6483942042",
+            "showAd": true,
+            "showCross": true,
+            "iconurl": "CityBuilder.png",
+            "url": "urban-developers/id6483942042"
+        },
+        {
+            "appId": "id6478841809",
+            "showAd": true,
+            "showCross": true,
+            "iconurl": "SmartGreedySnake.png",
+            "url": "smart-greedy-snake/id6478841809"
+        },
+        {
+            "appId": "id6478065786",
+            "showAd": true,
+            "showCross": true,
+            "iconurl": "JoyMahjong.png",
+            "url": "interesting-mahjong/id6478065786"
+        },
+        {
+            "appId": "3468170749",
+            "showAd": true,
+            "showCross": false,
+            "iconurl": "MahjongMatchMerge.png",
+            "url": "mahjong-match-merge/id6478065786"
+        },
+        {
+            "appId": "5081780529",
+            "showAd": true,
+            "showCross": false,
+            "iconurl": "DrawParkingPro.png",
+            "url": "draw-parking-pro/id6503272119"
+        },
+        {
+            "appId": "6324143229",
+            "showAd": true,
+            "showCross": false,
+            "iconurl": "StickmanDrawMaster.png",
+            "url": "stickman-draw-master/id6503277579"
+        }
+    ],
+    "showCross": false
+}
