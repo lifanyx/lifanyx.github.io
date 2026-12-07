@@ -25,6 +25,17 @@
 .check input{width:auto;accent-color:var(--accent)}
 .policy-output{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.6;min-height:220px}
 .kw-stats{color:var(--muted);font-size:13px;min-height:20px}
+.char-meter{height:8px;background:#ffffff10;border-radius:99px;overflow:hidden}
+.char-meter-bar{height:100%;width:0;border-radius:99px;background:var(--accent2);transition:width .2s,background .2s}
+.char-count{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted)}
+
+/* app launch checklist */
+.checklist-box{max-width:720px}
+.checklist-progress{display:grid;gap:8px;margin-bottom:8px}
+.checklist-progress span{color:var(--muted);font-size:13px;font-weight:600}
+.checklist-section h2{font-size:17px;letter-spacing:-.02em;margin:18px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+.checklist-section:first-of-type h2{border-top:0;padding-top:0}
+.checklist-box .check{font-size:14px;padding:2px 0}
 
 @media(max-width:560px){
   .timer-display{font-size:56px}

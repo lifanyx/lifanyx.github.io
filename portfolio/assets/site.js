@@ -17,9 +17,15 @@
     var iconHtml = p.img
       ? '<img class="project-icon-img" src="' + p.img + '" alt="' + p.name + ' icon" loading="lazy">'
       : '<div class="project-icon">' + p.icon + '</div>';
+    var badges = '<div class="project-badges">' +
+      (p.category ? '<span class="tag">' + p.category + '</span>' : '') +
+      (p.rating ? '<span class="rating">★ ' + p.rating + '</span>' : '') +
+      (p.downloads ? '<span class="downloads">↓ ' + p.downloads + '</span>' : '') +
+      '</div>';
     return '<article class="project-card">' +
       iconHtml +
       '<h3>' + p.name + '</h3>' +
+      badges +
       '<p>' + p.desc + '</p>' +
       '<div class="project-foot"><a class="project-link" href="' + p.url + '" target="_blank" rel="noopener">App Store ↗</a>' +
       (p.featured ? '<span class="tag">Featured</span>' : '') + '</div></article>';
@@ -71,6 +77,25 @@
     homeTools.innerHTML = window.TOOLS.map(toolCard).join('');
   }
 
+  // newsletter subscribe (front-end only; store locally, show confirmation)
+  var newsletterForm = document.getElementById('newsletterForm');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = newsletterForm.querySelector('input[name="email"]').value.trim();
+      var note = document.getElementById('newsletterNote');
+      if (!email || email.indexOf('@') < 1) {
+        if (note) { note.textContent = 'Please enter a valid email address.'; note.className = 'newsletter-note error'; }
+        return;
+      }
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem('portfolio-subs') || '[]'); } catch (err) { list = []; }
+      if (list.indexOf(email) === -1) { list.push(email); localStorage.setItem('portfolio-subs', JSON.stringify(list)); }
+      if (note) { note.textContent = 'Thanks! You are on the list. (This is a demo — hook up your email service to go live.)'; note.className = 'newsletter-note'; }
+      newsletterForm.reset();
+    });
+  }
+
   // blog post detail (rendered into #postContent based on current slug)
   var postContent = document.getElementById('postContent');
   if (postContent && window.POSTS) {
@@ -83,10 +108,27 @@
       if (titleEl) titleEl.textContent = post.title;
       if (metaEl) metaEl.innerHTML = '<span>' + post.date + '</span><span class="post-tags">' +
         post.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</span>';
-      postContent.innerHTML = post.content.map(function (block) {
-        if (block.indexOf('## ') === 0) return '<h2>' + block.slice(3) + '</h2>';
-        return '<p>' + block + '</p>';
-      }).join('');
+      postContent.innerHTML = (function () {
+        var html = '';
+        var inList = false;
+        post.content.forEach(function (block) {
+          if (block.indexOf('## ') === 0) {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += '<h2>' + block.slice(3) + '</h2>';
+          } else if (block.indexOf('- [ ] ') === 0) {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += '<label class="check post-check"><input type="checkbox"> ' + block.slice(6) + '</label>';
+          } else if (block.indexOf('- ') === 0) {
+            if (!inList) { html += '<ul>'; inList = true; }
+            html += '<li>' + block.slice(2) + '</li>';
+          } else {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += '<p>' + block + '</p>';
+          }
+        });
+        if (inList) html += '</ul>';
+        return html;
+      })();
     }
   }
 })();

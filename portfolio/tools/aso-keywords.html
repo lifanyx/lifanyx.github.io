@@ -30,16 +30,20 @@
     <a class="back" href="../tools.html">← All tools</a>
     <div class="eyebrow">TOOL</div>
     <h1>🔢 ASO Keyword Helper</h1>
-    <p class="lead">Paste keywords (comma, space, or newline separated) to dedupe, lowercase and organize them.</p>
+    <p class="lead">Clean, dedupe, and count your App Store keywords — with a live character count so you stay under the 100-character limit.</p>
   </div>
 
   <div class="form-box">
-    <textarea id="keywordInput" rows="6" placeholder="paste keywords here, e.g.&#10;snake, puzzle, Snake, casual, puzzle, arcade"></textarea>
+    <textarea id="keywordInput" rows="6" placeholder="Paste keywords (comma, space, or newline separated), e.g.&#10;snake, puzzle, Snake, casual, puzzle, arcade, the, a, and"></textarea>
     <div class="decision-actions">
       <button class="primary" id="cleanBtn">Clean &amp; dedupe</button>
       <button class="ghost" id="copyBtn">Copy result</button>
     </div>
     <div class="kw-stats" id="kwStats"></div>
+    <div class="char-meter">
+      <div class="char-meter-bar" id="charMeterBar"></div>
+    </div>
+    <div class="char-count" id="charCount">0 / 100 characters</div>
     <textarea id="keywordOutput" class="policy-output" rows="8" placeholder="Cleaned keywords will appear here."></textarea>
   </div>
 </main>
@@ -69,22 +73,46 @@
   var input = document.getElementById('keywordInput');
   var output = document.getElementById('keywordOutput');
   var stats = document.getElementById('kwStats');
+  var charCount = document.getElementById('charCount');
+  var charMeterBar = document.getElementById('charMeterBar');
+
+  // common English stopwords that waste ASO character budget
+  var stopwords = { the: 1, a: 1, an: 1, and: 1, or: 1, of: 1, to: 1, in: 1, on: 1, for: 1, with: 1, at: 1, by: 1 };
+
+  function updateMeter(text) {
+    var len = text.length;
+    charCount.textContent = len + ' / 100 characters';
+    var pct = Math.min(len / 100, 1);
+    charMeterBar.style.width = (pct * 100) + '%';
+    charMeterBar.style.background = len > 100 ? '#ff7b72' : len > 90 ? '#f5b842' : 'var(--accent2)';
+    if (len > 100) charCount.style.color = '#ff7b72';
+    else charCount.style.color = '';
+  }
 
   document.getElementById('cleanBtn').addEventListener('click', function () {
     var raw = input.value;
     var words = raw.split(/[\s,，;；、]+/).map(function (s) { return s.trim(); }).filter(Boolean);
     var seen = {};
     var deduped = [];
+    var removedStop = 0;
     words.forEach(function (w) {
       var key = w.toLowerCase();
-      if (!seen[key]) { seen[key] = true; deduped.push(w); }
+      if (seen[key]) return;
+      seen[key] = true;
+      if (stopwords[key]) { removedStop++; return; }
+      deduped.push(key);
     });
-    var lower = deduped.map(function (w) { return w.toLowerCase(); });
-    output.value = lower.join(', ');
-    stats.textContent = deduped.length + ' unique keywords (' + words.length + ' raw, ' + (words.length - deduped.length) + ' removed).';
+    var result = deduped.join(', ');
+    output.value = result;
+    var removed = words.length - deduped.length - removedStop;
+    stats.textContent = deduped.length + ' keywords · ' + result.length + ' chars · ' + removed + ' dupes removed' + (removedStop ? ' · ' + removedStop + ' stopwords dropped' : '');
+    updateMeter(result);
   });
 
+  output.addEventListener('input', function () { updateMeter(output.value); });
+
   document.getElementById('copyBtn').addEventListener('click', function () {
+    if (!output.value) return;
     output.select();
     document.execCommand('copy');
     stats.textContent = 'Copied to clipboard ✓';

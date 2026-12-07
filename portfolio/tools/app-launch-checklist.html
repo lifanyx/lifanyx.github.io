@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1116">
+<meta name="description" content="App Launch Checklist · a free interactive checklist to ship your iOS app without missing a step">
+<title>App Launch Checklist · Toolbox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="tool.css">
+</head>
+<body data-theme="dark">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">🚀</span><span class="brand-name">INDIE DEV<span class="mono">/ indie developer</span></span></a>
+    <nav class="navlinks">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="navright"><button class="theme-btn" id="themeToggle" title="Toggle theme">🌙</button></div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="tool-head">
+    <a class="back" href="../tools.html">← All tools</a>
+    <div class="eyebrow">TOOL</div>
+    <h1>✅ App Launch Checklist</h1>
+    <p class="lead">A step-by-step checklist to ship your iOS app without missing a step. Progress is saved automatically in your browser.</p>
+  </div>
+
+  <div class="form-box checklist-box">
+    <div class="checklist-progress">
+      <span id="checklistProgressText">0 / 0 complete</span>
+      <div class="char-meter"><div class="char-meter-bar" id="checklistProgressBar"></div></div>
+    </div>
+
+    <div class="checklist-section">
+      <h2>1 · Before you build</h2>
+      <label class="check"><input type="checkbox" data-check> Research keywords and validate demand</label>
+      <label class="check"><input type="checkbox" data-check> Scope the MVP to something you can actually finish</label>
+      <label class="check"><input type="checkbox" data-check> Read the App Review Guidelines</label>
+    </div>
+
+    <div class="checklist-section">
+      <h2>2 · Build &amp; polish</h2>
+      <label class="check"><input type="checkbox" data-check> Core gameplay loop feels fun in a 2-minute test</label>
+      <label class="check"><input type="checkbox" data-check> Design an icon readable at small sizes</label>
+      <label class="check"><input type="checkbox" data-check> Prepare screenshots and a preview video</label>
+      <label class="check"><input type="checkbox" data-check> Add analytics and crash reporting</label>
+    </div>
+
+    <div class="checklist-section">
+      <h2>3 · Store listing (ASO)</h2>
+      <label class="check"><input type="checkbox" data-check> Write a keyword-rich title (30 chars)</label>
+      <label class="check"><input type="checkbox" data-check> Fill the subtitle with a value statement</label>
+      <label class="check"><input type="checkbox" data-check> Keyword field: dedupe and stay under 100 chars</label>
+      <label class="check"><input type="checkbox" data-check> Localize for your target markets</label>
+    </div>
+
+    <div class="checklist-section">
+      <h2>4 · Compliance &amp; privacy</h2>
+      <label class="check"><input type="checkbox" data-check> Complete the App Privacy questionnaire</label>
+      <label class="check"><input type="checkbox" data-check> Publish a privacy policy URL</label>
+      <label class="check"><input type="checkbox" data-check> Set up app-ads.txt if using ads</label>
+      <label class="check"><input type="checkbox" data-check> Declare any required permissions</label>
+    </div>
+
+    <div class="checklist-section">
+      <h2>5 · Launch &amp; after</h2>
+      <label class="check"><input type="checkbox" data-check> Submit for review and track status</label>
+      <label class="check"><input type="checkbox" data-check> Set up a product page and promo</label>
+      <label class="check"><input type="checkbox" data-check> Monitor reviews and respond to feedback</label>
+      <label class="check"><input type="checkbox" data-check> Review metrics weekly and iterate</label>
+    </div>
+
+    <div class="decision-actions">
+      <button class="ghost" id="resetChecklist">Reset progress</button>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" id="siteFooter">
+  <div class="wrap footer-grid">
+    <section class="footer-brand">
+      <a class="footer-logo" href="../index.html">Fengyuegame</a>
+      <p>Independent games and playful ideas, made to bring a little fun to your day.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
+        <a href="https://twitter.com/" aria-label="Twitter">𝕏</a>
+        <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
+        <a href="https://www.youtube.com/" aria-label="YouTube">▶</a>
+      </div>
+    </section>
+    <section><h3>Explore Us</h3><a href="../about.html">About Us</a><a href="../projects.html">Collection</a><a href="../about.html">Features</a><a href="../projects.html">Games &amp; News</a><a href="../privacy.html">Privacy Policy</a></section>
+    <section><h3>Support</h3><a href="../about.html">Account</a><a href="mailto:fengyuegame@foxmail.com?subject=Fengyuegame%20Feedback">Feedback</a><a href="mailto:fengyuegame@foxmail.com">Support Center</a><a href="../projects.html">Our Games</a><a href="../tools.html">Quick Tools</a></section>
+    <section class="contact-column"><h3>Contact Us</h3><p>Question or feedback? We'd love to hear from you.</p><p>Contact us at:<br><a href="mailto:fengyuegame@foxmail.com">fengyuegame@foxmail.com</a></p><p>No.43, 4th Floor, Building C104, Binhai Xincun, Longhua District, Haikou City, Hainan Province</p></section>
+  </div>
+  <div class="wrap footer-legal"><span>Copyright © 2024 Fengyuegame.cn All Right Reserved.</span></div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  var boxes = document.querySelectorAll('input[data-check]');
+  var progressText = document.getElementById('checklistProgressText');
+  var progressBar = document.getElementById('checklistProgressBar');
+  var KEY = 'portfolio-launch-checklist';
+
+  function load() {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+    boxes.forEach(function (b, i) { b.checked = !!saved[i]; });
+    update();
+  }
+
+  function update() {
+    var total = boxes.length;
+    var done = 0;
+    boxes.forEach(function (b) { if (b.checked) done++; });
+    progressText.textContent = done + ' / ' + total + ' complete';
+    progressBar.style.width = (done / total * 100) + '%';
+    var saved = {};
+    boxes.forEach(function (b, i) { saved[i] = b.checked; });
+    localStorage.setItem(KEY, JSON.stringify(saved));
+  }
+
+  boxes.forEach(function (b) { b.addEventListener('change', update); });
+  document.getElementById('resetChecklist').addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    update();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
