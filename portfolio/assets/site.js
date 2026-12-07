@@ -14,8 +14,11 @@
   }
 
   function projectCard(p) {
+    var iconHtml = p.img
+      ? '<img class="project-icon-img" src="' + p.img + '" alt="' + p.name + ' icon" loading="lazy">'
+      : '<div class="project-icon">' + p.icon + '</div>';
     return '<article class="project-card">' +
-      '<div class="project-icon">' + p.icon + '</div>' +
+      iconHtml +
       '<h3>' + p.name + '</h3>' +
       '<p>' + p.desc + '</p>' +
       '<div class="project-foot"><a class="project-link" href="' + p.url + '" target="_blank" rel="noopener">App Store ↗</a>' +

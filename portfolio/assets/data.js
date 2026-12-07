@@ -9,8 +9,8 @@ window.SITE = {
 
 window.PROJECTS = [
   { icon: "🏙️", name: "City Builder", desc: "A casual city-building game where you grow a bustling skyline from a single block, one tap at a time.", url: "https://apps.apple.com/app/id6483942042", featured: true },
-  { icon: "🐍", name: "Smart Greedy Snake", desc: "A modern twist on the classic snake game with smarter AI rivals and increasingly tricky arenas.", url: "https://apps.apple.com/app/id6478841809", featured: true },
-  { icon: "🀄", name: "Joy Mahjong", desc: "A relaxing, easy-to-pick-up mahjong experience with clean visuals and satisfying tile matches.", url: "https://apps.apple.com/app/id6478065786", featured: true },
+  { icon: "🐍", img: "assets/icons/smart-greedy-snake.jpg", name: "Smart Greedy Snake", desc: "A modern twist on the classic snake game with smarter AI rivals and increasingly tricky arenas.", url: "https://apps.apple.com/app/id6478841809", featured: true },
+  { icon: "🀄", img: "assets/icons/joy-mahjong.jpg", name: "Joy Mahjong", desc: "A relaxing, easy-to-pick-up mahjong experience with clean visuals and satisfying tile matches.", url: "https://apps.apple.com/app/id6478065786", featured: true },
   { icon: "🧩", name: "Mahjong Match Merge", desc: "Merge matching mahjong tiles to unlock new levels in this laid-back puzzle loop.", url: "https://apps.apple.com/app/id6478065786", featured: false },
   { icon: "🚗", name: "Draw Parking Pro", desc: "Draw the perfect path to guide each car into its parking spot in this brain-teasing puzzle game.", url: "https://apps.apple.com/app/id6503272119", featured: false },
   { icon: "✏️", name: "Stickman Draw Master", desc: "Sketch clever solutions to guide the stickman through tricky physics-based challenges.", url: "https://apps.apple.com/app/id6503277579", featured: false }
@@ -103,6 +103,48 @@ window.POSTS = [
       "I kept my reply short: what the issue was, what I changed, and a screenshot where relevant. The app was approved within 24 hours.",
       "## What this taught me",
       "Review is not an adversary \u2014 it's a quality gate that protects the store's trust. Going in prepared: read the guidelines before you build, fill out every metadata field carefully, and treat a rejection as a checklist item rather than a verdict."
+    ]
+  },
+  {
+    slug: "indie-dev-time-management",
+    title: "Time Management for Solo Indie Developers",
+    excerpt: "Without a boss or a team, your only scarce resource is focus. Here's the system I use to ship consistently while holding down a day job.",
+    date: "2026-09-28",
+    tags: ["Indie Dev", "Productivity"],
+    content: [
+      "## The real problem is not time, it's context",
+      "As a solo developer you wear every hat: designer, coder, marketer, support. The myth is that you don't have enough time. The reality is that you lose more time switching between roles than you spend actually working.",
+      "Every time you jump from writing code to answering email to tweaking an icon, your brain pays a context-switching tax. Reduce the switches and the hours you do have go dramatically further.",
+      "## Timebox everything, including the fun parts",
+      "I divide my week into fixed blocks: coding, marketing, support, and \u2014 just as important \u2014 rest. Each block has a hard start and end. When the coding block ends, I stop, even if I'm mid-flow. That boundary is what makes the next block productive instead of guilty.",
+      "The temptation is to let \u201cflow\u201d run forever and starve everything else. But an indie project dies from the work you never get to, not from stopping at a good point.",
+      "## Ship in small, boring increments",
+      "The most reliable trick I know is to define a \u201cshippable unit\u201d before I start: one feature, one bug fix, one article. Not a vague \u201cwork on the game\u201d, but something I can point to and say it's done.",
+      "Small increments create momentum. Momentum, not motivation, is what carries a solo project through the long middle when nobody is watching.",
+      "## Protect your energy like an asset",
+      "Time management is really energy management. I schedule my hardest thinking \u2014 architecture, level design, writing \u2014 for when I'm freshest, and save mechanical tasks like asset cleanup or metadata entry for when I'm tired.",
+      "The goal isn't to squeeze more hours out of the day. It's to make the hours you already have actually move the project forward."
+    ]
+  },
+  {
+    slug: "casual-game-user-acquisition-basics",
+    title: "User Acquisition for Casual Games: A Beginner's Field Notes",
+    excerpt: "Paid user acquisition sounds intimidating until you break it into three questions: where do players come from, what does a user cost, and when is it worth it.",
+    date: "2026-09-12",
+    tags: ["Marketing", "Going Global"],
+    content: [
+      "## You don't need a marketing team to start",
+      "User acquisition (UA) is just a fancy name for \u201cgetting people to download your game.\u201d For a casual game, the basics are approachable, and you can test them with a budget smaller than your monthly coffee spend.",
+      "The first principle: don't buy users until you know your numbers. If you can't yet answer \u201chow much is one player worth,\u201d spend your time on ASO and product instead.",
+      "## Know your LTV before you spend a dollar",
+      "The math that matters is simple: if a player earns you $0.30 on average over their lifetime (LTV), then paying $0.50 per install (CPI) means you lose money on every user. Acquiring users at a loss only works if retention and monetization are strong enough to recover it.",
+      "For most casual games, the realistic path is: keep CPI low through good store optimization and organic reach, and gradually raise monetization until the unit economics turn positive.",
+      "## Start with the channels that match casual games",
+      "Rewarded-video networks and playable ads convert well for casual games because the ad itself lets players sample the gameplay. A playable that shows your core loop in five seconds often outperforms a static banner by several times.",
+      "Social platforms and app-install campaigns are also worth testing, but start small, measure everything, and kill what doesn't work quickly.",
+      "## Measure what actually matters",
+      "Install count is vanity. What matters is the funnel: install → first session → day-1 retention → monetization. A campaign with fewer installs but higher retention is almost always better than a flood of users who open the game once and leave.",
+      "My rule: define success before launching any campaign, track it honestly, and treat every dollar as a question you're asking the market \u2014 not a bet you're hoping to win."
     ]
   }
 ];
