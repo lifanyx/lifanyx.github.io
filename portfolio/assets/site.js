@@ -1,5 +1,5 @@
 (function () {
-  // 主题切换
+  // theme toggle
   var themeBtn = document.getElementById('themeToggle');
   if (themeBtn) {
     var saved = localStorage.getItem('portfolio-theme');
@@ -19,7 +19,7 @@
       '<h3>' + p.name + '</h3>' +
       '<p>' + p.desc + '</p>' +
       '<div class="project-foot"><a class="project-link" href="' + p.url + '" target="_blank" rel="noopener">App Store ↗</a>' +
-      (p.featured ? '<span class="tag">精选</span>' : '') + '</div></article>';
+      (p.featured ? '<span class="tag">Featured</span>' : '') + '</div></article>';
   }
 
   function postCard(post, withExcerpt) {
@@ -36,27 +36,27 @@
       '<span><h3>' + t.name + '</h3><p>' + t.desc + '</p></span></a>';
   }
 
-  // 首页精选作品
+  // featured projects (home)
   var featured = document.getElementById('featuredProjects');
   if (featured) {
     featured.innerHTML = window.PROJECTS.filter(function (p) { return p.featured; }).map(projectCard).join('');
   }
-  // 全部作品
+  // all projects
   var allProjects = document.getElementById('allProjects');
   if (allProjects) {
     allProjects.innerHTML = window.PROJECTS.map(projectCard).join('');
   }
-  // 首页精选文章
+  // featured posts (home)
   var featuredPosts = document.getElementById('featuredPosts');
   if (featuredPosts) {
     featuredPosts.innerHTML = window.POSTS.slice(0, 2).map(function (p) { return postCard(p); }).join('');
   }
-  // 全部文章
+  // all posts
   var allPosts = document.getElementById('allPosts');
   if (allPosts) {
     allPosts.innerHTML = window.POSTS.map(function (p) { return postCard(p, true); }).join('');
   }
-  // 工具
+  // tools
   var allTools = document.getElementById('allTools');
   if (allTools) {
     allTools.innerHTML = window.TOOLS.map(toolCard).join('');

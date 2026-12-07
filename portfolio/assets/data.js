@@ -1,31 +1,31 @@
-// 站点数据集中管理，替换真实内容只需改这里
+// Site data (all content in one place — edit here to update the site)
 window.SITE = {
-  owner: "你的名字",
-  tagline: "独立开发 iOS 小游戏与效率工具",
+  owner: "Indie Dev",
+  tagline: "Indie developer building iOS mini-games and productivity tools",
   email: "fengyuegame@foxmail.com",
   github: "https://github.com/lifanyx",
   twitter: "https://twitter.com/"
 };
 
 window.PROJECTS = [
-  { icon: "🏙️", name: "City Builder", desc: "占位：城市建造类休闲游戏简介。", url: "https://apps.apple.com/app/id6483942042", featured: true },
-  { icon: "🐍", name: "Smart Greedy Snake", desc: "占位：贪吃蛇类小游戏简介。", url: "https://apps.apple.com/app/id6478841809", featured: true },
-  { icon: "🀄", name: "Joy Mahjong", desc: "占位：麻将类游戏简介。", url: "https://apps.apple.com/app/id6478065786", featured: true },
-  { icon: "🧩", name: "Mahjong Match Merge", desc: "占位：麻将消除合并类游戏简介。", url: "https://apps.apple.com/app/id6478065786", featured: false },
-  { icon: "🚗", name: "Draw Parking Pro", desc: "占位：画线停车类解谜游戏简介。", url: "https://apps.apple.com/app/id6503272119", featured: false },
-  { icon: "✏️", name: "Stickman Draw Master", desc: "占位：火柴人画线解谜游戏简介。", url: "https://apps.apple.com/app/id6503277579", featured: false }
+  { icon: "🏙️", name: "City Builder", desc: "A casual city-building game where you grow a bustling skyline from a single block, one tap at a time.", url: "https://apps.apple.com/app/id6483942042", featured: true },
+  { icon: "🐍", name: "Smart Greedy Snake", desc: "A modern twist on the classic snake game with smarter AI rivals and increasingly tricky arenas.", url: "https://apps.apple.com/app/id6478841809", featured: true },
+  { icon: "🀄", name: "Joy Mahjong", desc: "A relaxing, easy-to-pick-up mahjong experience with clean visuals and satisfying tile matches.", url: "https://apps.apple.com/app/id6478065786", featured: true },
+  { icon: "🧩", name: "Mahjong Match Merge", desc: "Merge matching mahjong tiles to unlock new levels in this laid-back puzzle loop.", url: "https://apps.apple.com/app/id6478065786", featured: false },
+  { icon: "🚗", name: "Draw Parking Pro", desc: "Draw the perfect path to guide each car into its parking spot in this brain-teasing puzzle game.", url: "https://apps.apple.com/app/id6503272119", featured: false },
+  { icon: "✏️", name: "Stickman Draw Master", desc: "Sketch clever solutions to guide the stickman through tricky physics-based challenges.", url: "https://apps.apple.com/app/id6503277579", featured: false }
 ];
 
 window.POSTS = [
-  { title: "从 0 到 1：一个独立开发者如何做出第一款 iOS 小游戏", excerpt: "占位：复盘从想法、原型到上架的完整过程。", date: "2026-11-20", tags: ["独立开发", "复盘"] },
-  { title: "出海 ASO 入门：关键词、标题与图标的一些经验", excerpt: "占位：关于应用商店优化的踩坑记录。", date: "2026-11-10", tags: ["ASO", "出海"] },
-  { title: "独立开发者的变现路径：广告 vs 内购", excerpt: "占位：两种变现方式的取舍与体会。", date: "2026-10-28", tags: ["变现"] },
-  { title: "上架审核被拒之后，我做了这几件事", excerpt: "占位：应对 Apple 审核的实操经验。", date: "2026-10-15", tags: ["上架", "审核"] }
+  { title: "From 0 to 1: Building My First iOS Mini-Game as an Indie Developer", excerpt: "A full retrospective on taking an idea from a blank Xcode project to a live App Store listing — including the parts nobody warns you about.", date: "2026-11-20", tags: ["Indie Dev", "Retrospective"] },
+  { title: "ASO Basics for Going Global: Keywords, Titles and Icons", excerpt: "What I learned the hard way about App Store optimization — keyword research, title strategy and the icon tests that actually moved the needle.", date: "2026-11-10", tags: ["ASO", "Going Global"] },
+  { title: "Monetization for Indie Developers: Ads vs. In-App Purchases", excerpt: "A frank comparison of rewarded ads, interstitials and in-app purchases — and how I decide which fits a given game.", date: "2026-10-28", tags: ["Monetization"] },
+  { title: "What I Did After My App Was Rejected by Review", excerpt: "A step-by-step account of handling an App Store rejection: reading the guideline, fixing the real issue, and getting back to 'Ready for Sale'.", date: "2026-10-15", tags: ["Launch", "Review"] }
 ];
 
 window.TOOLS = [
-  { icon: "⏱️", name: "番茄钟", desc: "占位：一个简单专注计时器。", url: "#" },
-  { icon: "🎲", name: "随机决策", desc: "占位：纠结时的选择困难终结者。", url: "#" },
-  { icon: "📄", name: "隐私政策生成器", desc: "占位：快速生成 App 隐私政策草稿。", url: "#" },
-  { icon: "🔢", name: "ASO 关键词整理", desc: "占位：关键词去重与整理小工具。", url: "#" }
+  { icon: "⏱️", name: "Pomodoro Timer", desc: "A simple focus timer with 25-minute work sessions and short breaks.", url: "tools/pomodoro.html" },
+  { icon: "🎲", name: "Decision Picker", desc: "Add your options, spin the wheel, and end indecision with one click.", url: "tools/decision-picker.html" },
+  { icon: "📄", name: "Privacy Policy Generator", desc: "Answer a few questions and generate a clean privacy policy draft for your app.", url: "tools/privacy-policy.html" },
+  { icon: "🔢", name: "ASO Keyword Helper", desc: "Paste your keywords to dedupe, clean and organize them for App Store optimization.", url: "tools/aso-keywords.html" }
 ];
