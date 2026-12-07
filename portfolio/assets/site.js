@@ -23,11 +23,12 @@
   }
 
   function postCard(post, withExcerpt) {
-    return '<article class="post-card">' +
+    return '<a class="post-card" href="blog/' + post.slug + '.html">' +
       '<h3>' + post.title + '</h3>' +
       (withExcerpt !== false ? '<p>' + post.excerpt + '</p>' : '') +
       '<div class="post-meta"><span>' + post.date + '</span>' +
-      '<span class="post-tags">' + post.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</span></div></article>';
+      '<span class="post-tags">' + post.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</span>' +
+      '<span class="post-read">Read →</span></div></a>';
   }
 
   function toolCard(t) {
@@ -60,5 +61,29 @@
   var allTools = document.getElementById('allTools');
   if (allTools) {
     allTools.innerHTML = window.TOOLS.map(toolCard).join('');
+  }
+  // home tools
+  var homeTools = document.getElementById('homeTools');
+  if (homeTools) {
+    homeTools.innerHTML = window.TOOLS.map(toolCard).join('');
+  }
+
+  // blog post detail (rendered into #postContent based on current slug)
+  var postContent = document.getElementById('postContent');
+  if (postContent && window.POSTS) {
+    var slug = document.body.dataset.slug;
+    var post = window.POSTS.filter(function (p) { return p.slug === slug; })[0];
+    if (post) {
+      document.title = post.title + ' · Indie Developer';
+      var titleEl = document.getElementById('postTitle');
+      var metaEl = document.getElementById('postMeta');
+      if (titleEl) titleEl.textContent = post.title;
+      if (metaEl) metaEl.innerHTML = '<span>' + post.date + '</span><span class="post-tags">' +
+        post.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</span>';
+      postContent.innerHTML = post.content.map(function (block) {
+        if (block.indexOf('## ') === 0) return '<h2>' + block.slice(3) + '</h2>';
+        return '<p>' + block + '</p>';
+      }).join('');
+    }
   }
 })();

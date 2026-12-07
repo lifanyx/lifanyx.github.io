@@ -6,6 +6,13 @@
 <meta name="theme-color" content="#0e1116">
 <meta name="description" content="Indie developer · iOS mini-games and productivity tools · going global with a toolbox and blog">
 <title>Indie Developer · Portfolio</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Indie Developer · Portfolio">
+<meta property="og:description" content="Indie developer building iOS mini-games and productivity tools, focused on going global.">
+<meta property="og:site_name" content="Indie Dev Portfolio">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Indie Developer · Portfolio">
+<meta name="twitter:description" content="Indie developer building iOS mini-games and productivity tools, focused on going global.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -53,12 +60,27 @@
     </div>
   </section>
 
+  <section class="wrap stats-bar">
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Apps shipped</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Free tools</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Blog posts</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Indie built</span></div>
+  </section>
+
   <section class="wrap section">
     <div class="section-head">
       <div><div class="eyebrow">SELECTED WORK</div><h2>Selected Projects</h2></div>
       <a class="ghost" href="projects.html">All projects →</a>
     </div>
     <div class="projects-grid" id="featuredProjects"><!-- rendered by JS --></div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div><div class="eyebrow">QUICK TOOLS</div><h2>Free Tools</h2></div>
+      <a class="ghost" href="tools.html">All tools →</a>
+    </div>
+    <div class="tools-grid" id="homeTools"><!-- rendered by JS --></div>
   </section>
 
   <section class="wrap section">
@@ -112,5 +134,16 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Indie Dev",
+  "url": "https://www.fengyuegame.cn/portfolio/",
+  "jobTitle": "Indie Developer",
+  "knowsAbout": ["iOS development", "Swift", "ASO", "App monetization"],
+  "sameAs": ["https://github.com/lifanyx"]
+}
+</script>
 </body>
 </html>
