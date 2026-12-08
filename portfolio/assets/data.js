@@ -8,12 +8,96 @@ window.SITE = {
 };
 
 window.PROJECTS = [
-  { icon: "🏙️", name: "City Builder", category: "Casual", rating: "4.7", downloads: "100K+", desc: "A casual city-building game where you grow a bustling skyline from a single block, one tap at a time.", url: "https://apps.apple.com/app/id6483942042", featured: true },
-  { icon: "🐍", img: "assets/icons/smart-greedy-snake.jpg", name: "Smart Greedy Snake", category: "Arcade", rating: "4.8", downloads: "500K+", desc: "A modern twist on the classic snake game with smarter AI rivals and increasingly tricky arenas.", url: "https://apps.apple.com/app/id6478841809", featured: true },
-  { icon: "🀄", img: "assets/icons/joy-mahjong.jpg", name: "Joy Mahjong", category: "Puzzle", rating: "4.6", downloads: "1M+", desc: "A relaxing, easy-to-pick-up mahjong experience with clean visuals and satisfying tile matches.", url: "https://apps.apple.com/app/id6478065786", featured: true },
-  { icon: "🧩", name: "Mahjong Match Merge", category: "Puzzle", rating: "4.5", downloads: "200K+", desc: "Merge matching mahjong tiles to unlock new levels in this laid-back puzzle loop.", url: "https://apps.apple.com/app/id6478065786", featured: false },
-  { icon: "🚗", name: "Draw Parking Pro", category: "Puzzle", rating: "4.7", downloads: "300K+", desc: "Draw the perfect path to guide each car into its parking spot in this brain-teasing puzzle game.", url: "https://apps.apple.com/app/id6503272119", featured: false },
-  { icon: "✏️", name: "Stickman Draw Master", category: "Puzzle", rating: "4.6", downloads: "150K+", desc: "Sketch clever solutions to guide the stickman through tricky physics-based challenges.", url: "https://apps.apple.com/app/id6503277579", featured: false }
+  {
+    icon: "🏙️", name: "City Builder", slug: "city-builder", category: "Casual",
+    desc: "A casual city-building game where you grow a bustling skyline from a single block, one tap at a time.",
+    url: "https://apps.apple.com/app/id6483942042", featured: true,
+    story: [
+      "## Why I built it",
+      "City Builder started from a single question: could a city feel satisfying to grow with just one tap? Most city builders bury the fun behind menus, timers and currencies. I wanted the opposite \u2014 the pure pleasure of watching a skyline rise from empty land, with no friction between intent and result.",
+      "## The core loop",
+      "The loop is deliberately minimal: tap an empty plot, a building appears, and the city levels up in a way you can see immediately. The design challenge was making \u201cone more tap\u201d feel rewarding for hundreds of taps in a row \u2014 which meant tuning the pacing of unlocks, visual feedback and a little light progression so each tap carries a small dopamine hit.",
+      "## What I'd do differently",
+      "The biggest lesson was scope. My first version had upgrade trees, a currency economy and daily quests \u2014 and it felt bloated. I cut most of it back to the single tap loop, and the game got better for it. A casual game lives or dies on the first thirty seconds, not on how many systems you can fit in.",
+      "## Tech notes",
+      "Built natively in Swift with SpriteKit for rendering and light UIKit for the UI shell. Keeping everything native kept the binary small and the frame rate rock-solid even on older devices."
+    ]
+  },
+  {
+    icon: "🐍", img: "assets/icons/smart-greedy-snake.jpg", name: "Smart Greedy Snake", slug: "smart-greedy-snake", category: "Arcade",
+    desc: "A modern twist on the classic snake game with smarter AI rivals and increasingly tricky arenas.",
+    url: "https://apps.apple.com/app/id6478841809", featured: true,
+    story: [
+      "## Why I built it",
+      "Snake is one of the most reimplemented games in history, which is exactly why it was a good bet: the mechanic is instantly understood and the nostalgia is free marketing. The question was what to add that wasn't just a reskin. I landed on AI rivals \u2014 snakes that hunt the same food, so every round is a race rather than a solo high-score chase.",
+      "## The core loop",
+      "You steer one snake, but you're never alone: rival snakes follow simple pursuit logic and compete for the same pellets. That one change turned a meditative arcade game into a tense, competitive one. The arenas shrink and add obstacles as you progress, forcing you to plan your path instead of just steering reactively.",
+      "## What I learned",
+      "Tuning the AI difficulty was the hardest part. Make rivals too smart and the game feels unfair; too dumb and they're irrelevant. I settled on rivals with a small chance of making a suboptimal turn, which reads as \u201cclever but beatable.\u201d The lesson: in casual games, perfect AI is usually worse than charmingly flawed AI.",
+      "## Tech notes",
+      "SpriteKit again \u2014 the grid-based movement maps perfectly to snake logic, and it kept the project lightweight enough to prototype in a weekend."
+    ]
+  },
+  {
+    icon: "🀄", img: "assets/icons/joy-mahjong.jpg", name: "Joy Mahjong", slug: "joy-mahjong", category: "Puzzle",
+    desc: "A relaxing, easy-to-pick-up mahjong experience with clean visuals and satisfying tile matches.",
+    url: "https://apps.apple.com/app/id6478065786", featured: true,
+    story: [
+      "## Why I built it",
+      "Mahjong solitaire is a genre with proven, evergreen demand and a famously older-skewing audience \u2014 but most implementations look dated and cluttered. I saw a gap for a clean, calm version that a player could open for five minutes and feel better for it, rather than one that shouts ads and gacha at you.",
+      "## The core loop",
+      "Match open pairs of tiles to clear the board. The design work went into the \u201cfeel\u201d: the right tile sizes, the satisfying snap when a pair matches, and level layouts that are never unfair \u2014 there's always at least one valid move, which is something I test programmatically.",
+      "## What I learned",
+      "Layout generation was the hidden 80% of the work. Random tiles aren't enough \u2014 a board has to be solvable, and \u201csolvable\u201d has to be guaranteed, not probable. I wrote a generator that works backwards from a solved state, which is the only reliable way to avoid dead ends. This is the detail most clone developers miss, and it's exactly why so many mahjong games feel broken.",
+      "## Tech notes",
+      "Swift with a custom tile-matching engine. The solvable-layout generator is the piece I'm most proud of \u2014 it's the difference between a game that feels fair and one that feels rigged."
+    ]
+  },
+  {
+    icon: "🧩", name: "Mahjong Match Merge", slug: "mahjong-match-merge", category: "Puzzle",
+    desc: "Merge matching mahjong tiles to unlock new levels in this laid-back puzzle loop.",
+    url: "https://apps.apple.com/app/id6478065786", featured: false,
+    story: [
+      "## Why I built it",
+      "After Joy Mahjong, I wanted to combine two mechanics that are individually addictive \u2014 mahjong matching and merge \u2014 into a single loop. The hypothesis was that \u201cmatch then merge\u201d would feel fresh enough to justify a second mahjong-adjacent game, while reusing the tile art and solvable-layout engine I'd already built.",
+      "## The core loop",
+      "Match a pair of tiles to spawn a merged tile of the next tier, then match those to keep climbing. The goal isn't just clearing the board \u2014 it's chaining merges to reach the highest tier before you run out of matches.",
+      "## What I learned",
+      "Reusing the solvable-layout engine paid off: it cut development time dramatically. But the merge twist introduced a new balance problem \u2014 how many tiles of each tier to seed so a chain is possible but not guaranteed. I spent more time on that tuning curve than on any other single feature.",
+      "## Tech notes",
+      "Built on the same custom Swift matching engine as Joy Mahjong, with a new tier-merge layer on top."
+    ]
+  },
+  {
+    icon: "🚗", name: "Draw Parking Pro", slug: "draw-parking-pro", category: "Puzzle",
+    desc: "Draw the perfect path to guide each car into its parking spot in this brain-teasing puzzle game.",
+    url: "https://apps.apple.com/app/id6503272119", featured: false,
+    story: [
+      "## Why I built it",
+      "\u201cDraw the line\u201d puzzles are a proven casual genre, and parking is a universally understood goal \u2014 everyone knows what \u201cget the car into the spot\u201d means. That instant comprehension is the whole point: no tutorial needed, just draw a path and watch it play out.",
+      "## The core loop",
+      "Each level shows cars and their target spots. You draw one continuous path per car, then hit play and watch them follow your lines \u2014 with collision, timing and multiple moving cars to juggle. The puzzle is finding paths that don't cross at the wrong moment.",
+      "## What I learned",
+      "The physics of \u201cthe path you drew\u201d was surprisingly subtle. Players expect the car to follow their line exactly, but real cars don't turn on a dime \u2014 so I had to smooth paths and handle impossible angles gracefully. Getting the \u201cfeels like it obeyed me\u201d factor right was the difference between satisfying and frustrating.",
+      "## Tech notes",
+      "SpriteKit for rendering, with a custom path-smoothing layer and a simple collision model tuned to feel forgiving rather than physically accurate."
+    ]
+  },
+  {
+    icon: "✏️", name: "Stickman Draw Master", slug: "stickman-draw-master", category: "Puzzle",
+    desc: "Sketch clever solutions to guide the stickman through tricky physics-based challenges.",
+    url: "https://apps.apple.com/app/id6503277579", featured: false,
+    story: [
+      "## Why I built it",
+      "The \u201cdraw and watch physics solve it\u201d genre \u2014 think drawing a bridge or a ramp \u2014 has a strong track record, and the stickman is a character that's instantly readable and cheap to animate. The appeal is that there's no single correct answer: your drawing is the solution, which makes every level feel creative rather than scripted.",
+      "## The core loop",
+      "Each level is a physics scene with an obstacle between the stickman and the goal. You draw shapes \u2014 ramps, platforms, weights \u2014 and the physics engine does the rest. The fun is in watching your rough sketch somehow work, then refining it into an elegant solution.",
+      "## What I learned",
+      "Physics-based puzzles are a QA nightmare because there are infinite solutions, many of them unintended. I leaned into it instead of fighting it: if a player finds a weird solution that works, that's a feature, not a bug. The hard part was making sure every level had at least one clean intended solution that a first-time player could find.",
+      "## Tech notes",
+      "SpriteKit with the built-in physics engine (SKPhysicsBody). Keeping it all in one engine avoided the headache of syncing a third-party physics library with the renderer."
+    ]
+  }
 ];
 
 window.POSTS = [

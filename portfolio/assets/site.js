@@ -19,16 +19,51 @@
       : '<div class="project-icon">' + p.icon + '</div>';
     var badges = '<div class="project-badges">' +
       (p.category ? '<span class="tag">' + p.category + '</span>' : '') +
-      (p.rating ? '<span class="rating">★ ' + p.rating + '</span>' : '') +
-      (p.downloads ? '<span class="downloads">↓ ' + p.downloads + '</span>' : '') +
+      (p.featured ? '<span class="tag tag-accent">Featured</span>' : '') +
       '</div>';
+    var storyLink = p.slug
+      ? '<a class="project-link" href="projects/' + p.slug + '.html">Read the story →</a>'
+      : '';
     return '<article class="project-card">' +
       iconHtml +
       '<h3>' + p.name + '</h3>' +
       badges +
       '<p>' + p.desc + '</p>' +
       '<div class="project-foot"><a class="project-link" href="' + p.url + '" target="_blank" rel="noopener">App Store ↗</a>' +
-      (p.featured ? '<span class="tag">Featured</span>' : '') + '</div></article>';
+      storyLink + '</div></article>';
+  }
+
+  // project case-study detail
+  var projectContent = document.getElementById('projectContent');
+  if (projectContent && window.PROJECTS) {
+    var pslug = document.body.dataset.slug;
+    var project = window.PROJECTS.filter(function (p) { return p.slug === pslug; })[0];
+    if (project) {
+      document.title = project.name + ' · Case Study · Indie Developer';
+      var ptitle = document.getElementById('projectTitle');
+      var pbadges = document.getElementById('projectBadges');
+      if (ptitle) ptitle.textContent = project.name;
+      if (pbadges) pbadges.innerHTML = (project.category ? '<span class="tag">' + project.category + '</span>' : '') +
+        '<a class="project-link" href="' + project.url + '" target="_blank" rel="noopener">View on App Store ↗</a>';
+      projectContent.innerHTML = (function () {
+        var html = '';
+        var inList = false;
+        project.story.forEach(function (block) {
+          if (block.indexOf('## ') === 0) {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += '<h2>' + block.slice(3) + '</h2>';
+          } else if (block.indexOf('- ') === 0) {
+            if (!inList) { html += '<ul>'; inList = true; }
+            html += '<li>' + block.slice(2) + '</li>';
+          } else {
+            if (inList) { html += '</ul>'; inList = false; }
+            html += '<p>' + block + '</p>';
+          }
+        });
+        if (inList) html += '</ul>';
+        return html;
+      })();
+    }
   }
 
   function postCard(post, withExcerpt) {

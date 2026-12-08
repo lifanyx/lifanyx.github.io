@@ -38,6 +38,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .ghost:hover{border-color:var(--accent);color:var(--accent)}
 .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+.tag-accent{color:var(--accent);border-color:var(--accent)}
 
 /* stats bar */
 .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:8px}
@@ -74,6 +75,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .project-card p{color:var(--muted);font-size:13px;line-height:1.6;margin:0;flex:1}
 .project-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .project-link{color:var(--accent);font-size:13px;font-weight:600}
+.back{display:inline-block;color:var(--muted);font-size:14px;margin-bottom:16px}
+.back:hover{color:var(--accent)}
 
 /* posts */
 .posts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
