@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1116">
+<meta name="description" content="App 申诉信生成器 · 一键生成规范的英文 Resolution Center 申诉回复（中国开发者出海必备）">
+<title>App 申诉信生成器 · 出海工具箱</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="App 申诉信生成器 · 出海工具箱">
+<meta property="og:description" content="填几个选项，自动生成规范的英文 App Store 申诉信，帮你快速回复 Apple 审核。中国开发者出海必备。">
+<meta property="og:site_name" content="Indie Dev Portfolio">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="tool.css">
+</head>
+<body data-theme="dark">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">🚀</span><span class="brand-name">INDIE DEV<span class="mono">/ indie developer</span></span></a>
+    <nav class="navlinks">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="navright"><button class="theme-btn" id="themeToggle" title="Toggle theme">🌙</button></div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="tool-head">
+    <a class="back" href="../tools.html">← 全部工具</a>
+    <div class="eyebrow">TOOL · 出海助手</div>
+    <h1>✉️ App 申诉信生成器</h1>
+    <p class="lead">填几个选项，一键生成一封<b>规范、礼貌、专业</b>的英文申诉信（Resolution Center 回复），帮你快速回复 Apple 审核员。</p>
+  </div>
+
+  <div class="form-box appeal-box">
+    <label>你的 App 名称 <input id="appName" placeholder="e.g. Joy Mahjong"></label>
+    <label>开发者 / 公司名称 <input id="devName" placeholder="e.g. Fengyuegame"></label>
+    <label>App 的 Apple ID（可选，在 App Store Connect 可查）<input id="appId" placeholder="e.g. 6478065786"></label>
+
+    <div class="appeal-section-label">你被拒的 Guideline 类型（决定申诉信的内容重点）</div>
+    <div class="appeal-reasons" id="reasonGrid">
+      <label class="check"><input type="radio" name="reason" value="metadata" checked> 元数据问题（标题/描述/截图）</label>
+      <label class="check"><input type="radio" name="reason" value="crash"> 崩溃 / 无法正常运行</label>
+      <label class="check"><input type="radio" name="reason" value="privacy"> 隐私 / 数据收集</label>
+      <label class="check"><input type="radio" name="reason" value="iap"> 内购 IAP 支付</label>
+      <label class="check"><input type="radio" name="reason" value="spam"> 垃圾应用 / 重复应用</label>
+      <label class="check"><input type="radio" name="reason" value="design"> 设计 / 功能简陋</label>
+    </div>
+
+    <label>你做了什么修复（用中文简单描述，会体现在英文申诉信里）<textarea id="fixDesc" rows="4" placeholder="例：修复了启动崩溃问题，并更新了隐私政策"></textarea></label>
+
+    <div class="decision-actions">
+      <button class="primary" id="generateBtn">生成英文申诉信 →</button>
+      <button class="ghost" id="copyBtn">复制申诉信</button>
+    </div>
+  </div>
+
+  <div class="result-box" id="resultBox" hidden>
+    <div class="result-head"><div class="result-guideline">ENGLISH APPEAL</div><h2>生成的申诉信</h2></div>
+    <div class="result-body">
+      <textarea id="appealOutput" class="appeal-output" rows="16" readonly placeholder="你的英文申诉信会出现在这里。"></textarea>
+      <div class="appeal-tip" id="appealTip"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" id="siteFooter">
+  <div class="wrap footer-grid">
+    <section class="footer-brand">
+      <a class="footer-logo" href="../index.html">Fengyuegame</a>
+      <p>Independent games and playful ideas, made to bring a little fun to your day.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
+        <a href="https://twitter.com/" aria-label="Twitter">𝕏</a>
+        <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
+        <a href="https://www.youtube.com/" aria-label="YouTube">▶</a>
+      </div>
+    </section>
+    <section><h3>Explore Us</h3><a href="../about.html">About Us</a><a href="../projects.html">Collection</a><a href="../about.html">Features</a><a href="../projects.html">Games &amp; News</a><a href="../privacy.html">Privacy Policy</a></section>
+    <section><h3>Support</h3><a href="../about.html">Account</a><a href="mailto:fengyuegame@foxmail.com?subject=Fengyuegame%20Feedback">Feedback</a><a href="mailto:fengyuegame@foxmail.com">Support Center</a><a href="../projects.html">Our Games</a><a href="../tools.html">Quick Tools</a></section>
+    <section class="contact-column"><h3>Contact Us</h3><p>Question or feedback? We'd love to hear from you.</p><p>Contact us at:<br><a href="mailto:fengyuegame@foxmail.com">fengyuegame@foxmail.com</a></p><p>No.43, 4th Floor, Building C104, Binhai Xincun, Longhua District, Haikou City, Hainan Province</p></section>
+  </div>
+  <div class="wrap footer-legal"><span>Copyright © 2024 Fengyuegame.cn All Right Reserved.</span></div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script src="appeal-generator.js"></script>
+</body>
+</html>

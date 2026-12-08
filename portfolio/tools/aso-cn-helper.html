@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1116">
+<meta name="description" content="ASO 中文关键词助手 · 中文关键词转英文 + 100 字符计数（中国开发者出海必备）">
+<title>ASO 中文关键词助手 · 出海工具箱</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ASO 中文关键词助手 · 出海工具箱">
+<meta property="og:description" content="输入中文关键词，一键转成英文 ASO 关键词，实时 100 字符计数，帮你写满 App Store 关键词栏。">
+<meta property="og:site_name" content="Indie Dev Portfolio">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="tool.css">
+</head>
+<body data-theme="dark">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">🚀</span><span class="brand-name">INDIE DEV<span class="mono">/ indie developer</span></span></a>
+    <nav class="navlinks">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="navright"><button class="theme-btn" id="themeToggle" title="Toggle theme">🌙</button></div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="tool-head">
+    <a class="back" href="../tools.html">← 全部工具</a>
+    <div class="eyebrow">TOOL · 出海助手</div>
+    <h1>🔢 ASO 中文关键词助手</h1>
+    <p class="lead">输入<b>中文关键词</b>，一键转成对应的<b>英文 ASO 关键词</b>，并实时计算 100 字符限额，帮你写满 App Store 的关键词栏。</p>
+  </div>
+
+  <div class="form-box aso-box">
+    <label>输入中文关键词（逗号、空格、换行分隔都可以）<textarea id="cnInput" rows="4" placeholder="例：贪吃蛇, 休闲游戏, 益智, 消除, 儿童, 免费, 离线"></textarea></label>
+
+    <div class="dict-note" id="dictNote"></div>
+
+    <div class="decision-actions">
+      <button class="primary" id="convertBtn">转成英文关键词 →</button>
+      <button class="ghost" id="copyBtn">复制结果</button>
+    </div>
+
+    <div class="kw-stats" id="kwStats"></div>
+    <div class="char-meter"><div class="char-meter-bar" id="charMeterBar"></div></div>
+    <div class="char-count" id="charCount">0 / 100 characters</div>
+
+    <label>转换结果（英文关键词，逗号分隔）<textarea id="enOutput" rows="5" placeholder="转换后的英文关键词会出现在这里。"></textarea></label>
+  </div>
+
+  <div class="quick-box">
+    <div class="eyebrow">常用游戏关键词速查（点击直接填入）</div>
+    <div class="quick-grid" id="presetGrid"></div>
+  </div>
+</main>
+
+<footer class="footer" id="siteFooter">
+  <div class="wrap footer-grid">
+    <section class="footer-brand">
+      <a class="footer-logo" href="../index.html">Fengyuegame</a>
+      <p>Independent games and playful ideas, made to bring a little fun to your day.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
+        <a href="https://twitter.com/" aria-label="Twitter">𝕏</a>
+        <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
+        <a href="https://www.youtube.com/" aria-label="YouTube">▶</a>
+      </div>
+    </section>
+    <section><h3>Explore Us</h3><a href="../about.html">About Us</a><a href="../projects.html">Collection</a><a href="../about.html">Features</a><a href="../projects.html">Games &amp; News</a><a href="../privacy.html">Privacy Policy</a></section>
+    <section><h3>Support</h3><a href="../about.html">Account</a><a href="mailto:fengyuegame@foxmail.com?subject=Fengyuegame%20Feedback">Feedback</a><a href="mailto:fengyuegame@foxmail.com">Support Center</a><a href="../projects.html">Our Games</a><a href="../tools.html">Quick Tools</a></section>
+    <section class="contact-column"><h3>Contact Us</h3><p>Question or feedback? We'd love to hear from you.</p><p>Contact us at:<br><a href="mailto:fengyuegame@foxmail.com">fengyuegame@foxmail.com</a></p><p>No.43, 4th Floor, Building C104, Binhai Xincun, Longhua District, Haikou City, Hainan Province</p></section>
+  </div>
+  <div class="wrap footer-legal"><span>Copyright © 2024 Fengyuegame.cn All Right Reserved.</span></div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script src="aso-cn-helper.js"></script>
+</body>
+</html>
