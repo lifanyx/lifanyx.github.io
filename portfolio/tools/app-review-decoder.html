@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1116">
+<meta name="description" content="App 审核拒绝解读器 · 粘贴 Apple 拒绝邮件，秒懂为什么被拒 + 怎么申诉（中文）">
+<title>App 审核拒绝解读器 · 出海工具箱</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="App 审核拒绝解读器 · 出海工具箱">
+<meta property="og:description" content="粘贴 Apple 审核拒绝邮件，自动识别被拒原因，给出中文解读和申诉建议。中国开发者出海必备。">
+<meta property="og:site_name" content="Indie Dev Portfolio">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="tool.css">
+</head>
+<body data-theme="dark">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">🚀</span><span class="brand-name">INDIE DEV<span class="mono">/ indie developer</span></span></a>
+    <nav class="navlinks">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="navright"><button class="theme-btn" id="themeToggle" title="Toggle theme">🌙</button></div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="tool-head">
+    <a class="back" href="../tools.html">← 全部工具</a>
+    <div class="eyebrow">TOOL · 出海助手</div>
+    <h1>🚀 App 审核拒绝解读器</h1>
+    <p class="lead">粘贴 Apple 发来的英文拒绝邮件，自动识别你违反了哪条审核指南，用中文讲清楚<b>为什么被拒</b>、<b>怎么改</b>、<b>怎么申诉</b>。</p>
+  </div>
+
+  <div class="decoder-box">
+    <label class="decoder-label">把 Apple 的拒绝邮件（Resolution Center 里的原文）粘贴到这里：</label>
+    <textarea id="rejectInput" rows="7" placeholder="例：&#10;Guideline 2.1 - Information Needed&#10;We were unable to review your app as it crashes on launch...&#10;或直接粘贴整封邮件"></textarea>
+    <div class="decision-actions">
+      <button class="primary" id="decodeBtn">解读拒绝原因 →</button>
+      <button class="ghost" id="clearBtn">清空</button>
+    </div>
+    <div class="decoder-hint" id="decoderHint">也可以直接选一个常见拒绝场景，快速查看解读 ↓</div>
+  </div>
+
+  <div class="quick-box">
+    <div class="eyebrow">常见拒绝场景</div>
+    <div class="quick-grid" id="quickGrid"><!-- rendered by JS --></div>
+  </div>
+
+  <div class="result-box" id="resultBox" hidden>
+    <div class="result-head" id="resultHead"></div>
+    <div class="result-body" id="resultBody"></div>
+  </div>
+</main>
+
+<footer class="footer" id="siteFooter">
+  <div class="wrap footer-grid">
+    <section class="footer-brand">
+      <a class="footer-logo" href="../index.html">Fengyuegame</a>
+      <p>Independent games and playful ideas, made to bring a little fun to your day.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
+        <a href="https://twitter.com/" aria-label="Twitter">𝕏</a>
+        <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
+        <a href="https://www.youtube.com/" aria-label="YouTube">▶</a>
+      </div>
+    </section>
+    <section><h3>Explore Us</h3><a href="../about.html">About Us</a><a href="../projects.html">Collection</a><a href="../about.html">Features</a><a href="../projects.html">Games &amp; News</a><a href="../privacy.html">Privacy Policy</a></section>
+    <section><h3>Support</h3><a href="../about.html">Account</a><a href="mailto:fengyuegame@foxmail.com?subject=Fengyuegame%20Feedback">Feedback</a><a href="mailto:fengyuegame@foxmail.com">Support Center</a><a href="../projects.html">Our Games</a><a href="../tools.html">Quick Tools</a></section>
+    <section class="contact-column"><h3>Contact Us</h3><p>Question or feedback? We'd love to hear from you.</p><p>Contact us at:<br><a href="mailto:fengyuegame@foxmail.com">fengyuegame@foxmail.com</a></p><p>No.43, 4th Floor, Building C104, Binhai Xincun, Longhua District, Haikou City, Hainan Province</p></section>
+  </div>
+  <div class="wrap footer-legal"><span>Copyright © 2024 Fengyuegame.cn All Right Reserved.</span></div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script src="review-decoder.js"></script>
+</body>
+</html>

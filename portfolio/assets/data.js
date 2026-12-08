@@ -410,6 +410,7 @@ window.POSTS = [
 ];
 
 window.TOOLS = [
+  { icon: "🚀", name: "App 审核拒绝解读器", desc: "粘贴 Apple 拒绝邮件，秒懂为什么被拒 + 怎么申诉（中文，出海必备）。", url: "tools/app-review-decoder.html" },
   { icon: "⏱️", name: "Pomodoro Timer", desc: "A simple focus timer with 25-minute work sessions and short breaks.", url: "tools/pomodoro.html" },
   { icon: "🎲", name: "Decision Picker", desc: "Add your options, spin the wheel, and end indecision with one click.", url: "tools/decision-picker.html" },
   { icon: "🔢", name: "ASO Keyword Helper", desc: "Clean and dedupe App Store keywords with a live 100-character counter.", url: "tools/aso-keywords.html" },
