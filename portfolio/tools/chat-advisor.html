@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1116">
+<meta name="description" content="出海顾问 · 免费 AI 问答，帮你解答 App 上架、被拒申诉、ASO、变现等问题（中国开发者出海必备）">
+<title>出海顾问 · AI 问答 · 出海工具箱</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="出海顾问 · AI 问答 · 出海工具箱">
+<meta property="og:description" content="关于 App 上架、被拒申诉、ASO、变现的问题，直接问。免费 AI 出海顾问。">
+<meta property="og:site_name" content="Indie Dev Portfolio">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="tool.css">
+<style>
+  .chat-wrap{max-width:760px}
+  .chat-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;height:620px;overflow:hidden}
+  .chat-messages{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+  .msg{display:flex;gap:10px;max-width:85%}
+  .msg.user{align-self:flex-end;flex-direction:row-reverse}
+  .msg .avatar{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px;flex-shrink:0;background:var(--panel2);border:1px solid var(--line)}
+  .msg .bubble{padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+  .msg.assistant .bubble{background:var(--panel2);color:var(--ink);border-bottom-left-radius:4px}
+  .msg.user .bubble{background:var(--accent);color:#0a0d12;border-bottom-right-radius:4px;font-weight:500}
+  .msg.assistant .bubble p{margin:0 0 10px}
+  .msg.assistant .bubble p:last-child{margin:0}
+  .msg.assistant .bubble li{margin:4px 0}
+  .typing{display:inline-flex;gap:4px;padding:4px 0}
+  .typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}
+  .typing span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .chat-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 14px}
+  .chat-quick button{border:1px solid var(--line);background:#ffffff08;border-radius:99px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:.15s}
+  .chat-quick button:hover{border-color:var(--accent);color:var(--accent)}
+  .chat-input-row{display:flex;gap:10px;padding:16px 24px;border-top:1px solid var(--line)}
+  .chat-input-row input{flex:1;background:#10151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);outline:none;font:inherit;font-size:14px}
+  .chat-input-row input:focus{border-color:var(--accent)}
+  .chat-input-row button{background:var(--accent);color:#0a0d12;border:none;border-radius:12px;padding:0 20px;font-weight:700;font-size:14px;cursor:pointer;flex-shrink:0}
+  .chat-input-row button:disabled{opacity:.5;cursor:not-allowed}
+  .chat-offline{text-align:center;color:var(--muted);font-size:13px;padding:8px 24px;background:#fff7ed;border-top:1px solid #f5b84233}
+  .chat-offline b{color:#f5b842}
+  @media(max-width:560px){.chat-panel{height:72vh}.msg{max-width:92%}}
+</style>
+</head>
+<body data-theme="dark">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">🚀</span><span class="brand-name">INDIE DEV<span class="mono">/ indie developer</span></span></a>
+    <nav class="navlinks">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="navright"><button class="theme-btn" id="themeToggle" title="Toggle theme">🌙</button></div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="tool-head">
+    <a class="back" href="../tools.html">← 全部工具</a>
+    <div class="eyebrow">AI ASSISTANT · 出海顾问</div>
+    <h1>🌏 出海顾问</h1>
+    <p class="lead">关于 <b>App 上架、被拒申诉、ASO、变现、买量</b> 的任何问题，直接问。基于出海实战经验的 AI 顾问，免费。</p>
+  </div>
+
+  <div class="chat-wrap">
+    <div class="chat-panel">
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg assistant">
+          <div class="avatar">🌏</div>
+          <div class="bubble">你好！我是你的出海顾问 👋\n\n可以问我：
+· App 被 4.2 拒了怎么申诉？
+· 关键词栏 100 字符怎么填满？
+· 广告和内购哪个更适合我的休闲游戏？
+· 第一次上架要做哪些准备？\n\n直接输入问题，或点下面的快捷提问开始。</div>
+        </div>
+      </div>
+
+      <div class="chat-quick" id="chatQuick">
+        <button data-q="我的 App 被 Guideline 4.2 拒了，说我功能太简单，怎么申诉？">4.2 被拒怎么办</button>
+        <button data-q="App Store 关键词栏 100 字符怎么填才不浪费？">关键词怎么填</button>
+        <button data-q="休闲游戏应该用广告还是内购变现？">广告 vs 内购</button>
+        <button data-q="第一次上架 iOS 应用，提交前需要准备哪些东西？">首次上架准备</button>
+      </div>
+
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="输入你的出海问题…" autocomplete="off">
+        <button id="chatSend">发送</button>
+      </div>
+
+      <div class="chat-offline" id="chatOffline" style="display:none">⚠️ AI 服务暂不可用，请稍后再试或改用上方工具。</div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" id="siteFooter">
+  <div class="wrap footer-grid">
+    <section class="footer-brand">
+      <a class="footer-logo" href="../index.html">Fengyuegame</a>
+      <p>Independent games and playful ideas, made to bring a little fun to your day.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
+        <a href="https://twitter.com/" aria-label="Twitter">𝕏</a>
+        <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
+        <a href="https://www.youtube.com/" aria-label="YouTube">▶</a>
+      </div>
+    </section>
+    <section><h3>Explore Us</h3><a href="../about.html">About Us</a><a href="../projects.html">Collection</a><a href="../about.html">Features</a><a href="../projects.html">Games &amp; News</a><a href="../privacy.html">Privacy Policy</a></section>
+    <section><h3>Support</h3><a href="../about.html">Account</a><a href="mailto:fengyuegame@foxmail.com?subject=Fengyuegame%20Feedback">Feedback</a><a href="mailto:fengyuegame@foxmail.com">Support Center</a><a href="../projects.html">Our Games</a><a href="../tools.html">Quick Tools</a></section>
+    <section class="contact-column"><h3>Contact Us</h3><p>Question or feedback? We'd love to hear from you.</p><p>Contact us at:<br><a href="mailto:fengyuegame@foxmail.com">fengyuegame@foxmail.com</a></p><p>No.43, 4th Floor, Building C104, Binhai Xincun, Longhua District, Haikou City, Hainan Province</p></section>
+  </div>
+  <div class="wrap footer-legal"><span>Copyright © 2024 Fengyuegame.cn All Right Reserved.</span></div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script src="chat-advisor.js"></script>
+</body>
+</html>

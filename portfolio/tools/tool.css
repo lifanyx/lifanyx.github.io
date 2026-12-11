@@ -82,6 +82,11 @@ body[data-theme="light"] .result-warning p{color:#6b5a2a}
 .appeal-tip{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.6;background:#ffffff08;border-radius:12px;padding:14px}
 .appeal-tip b{color:var(--accent)}
 
+/* AI 增强按钮 */
+.primary.ai{background:linear-gradient(135deg,#7c5bff,#5b8def);border:none;color:#fff}
+.primary.ai:hover{filter:brightness(1.08)}
+.primary.ai:disabled{opacity:.6;cursor:not-allowed;filter:none}
+
 /* aso cn helper */
 .aso-box{max-width:760px}
 .aso-box textarea{width:100%;background:#10151d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);outline:none;font:inherit;font-size:14px;resize:vertical;line-height:1.6}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1116">
+<meta name="description" content="App 图标多尺寸生成器 · 上传一张 1024×1024 图片，一键导出 iOS / Android 全平台图标尺寸 ZIP（纯本地处理，图片不上传）">
+<title>App 图标多尺寸生成器 · 出海工具箱</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="App 图标多尺寸生成器 · 出海工具箱">
+<meta property="og:description" content="上传一张大图，自动生成 iOS / Android 上架所需的全部图标尺寸，一键打包 ZIP 下载。纯浏览器本地处理。">
+<meta property="og:site_name" content="Indie Dev Portfolio">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="tool.css">
+<style>
+  .icon-tool{max-width:760px}
+  .icon-drop{border:2px dashed var(--line);border-radius:16px;padding:44px 24px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+  .icon-drop:hover,.icon-drop.drag{border-color:var(--accent);background:#ffffff06}
+  .icon-drop .dz-big{font-size:40px;display:block;margin-bottom:10px}
+  .icon-drop .dz-title{font-size:15px;font-weight:700;color:var(--ink)}
+  .icon-drop .dz-sub{font-size:13px;color:var(--muted);margin-top:6px}
+  .icon-drop input[type=file]{display:none}
+  .icon-actions{display:flex;gap:12px;margin:18px 0;flex-wrap:wrap}
+  .icon-preview-wrap{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+  .icon-preview-main{text-align:center}
+  .icon-preview-main canvas{background:repeating-conic-gradient(#22262e 0 25%,#1a1d24 0 50%) 0 0/24px 24px;border-radius:12px;border:1px solid var(--line);max-width:220px;height:auto}
+  .icon-preview-main .p-label{font-size:12px;color:var(--muted);margin-top:8px}
+  .icon-sizes{flex:1;min-width:240px;max-height:280px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+  .size-chip{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .size-chip canvas{width:32px;height:32px;border-radius:6px;background:#10151d;flex-shrink:0}
+  .size-chip .s-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--ink);font-weight:600}
+  .size-chip .s-dim{font-size:11px;color:var(--muted)}
+  .icon-note{margin-top:16px;color:var(--muted);font-size:13px;line-height:1.6;background:#ffffff08;border-radius:12px;padding:14px}
+  .icon-note b{color:var(--accent)}
+  @media(max-width:560px){.icon-preview-wrap{flex-direction:column}.icon-preview-main canvas{max-width:160px}}
+</style>
+</head>
+<body data-theme="dark">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">🚀</span><span class="brand-name">INDIE DEV<span class="mono">/ indie developer</span></span></a>
+    <nav class="navlinks">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../tools.html" class="active">Tools</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="navright"><button class="theme-btn" id="themeToggle" title="Toggle theme">🌙</button></div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="tool-head">
+    <a class="back" href="../tools.html">← 全部工具</a>
+    <div class="eyebrow">TOOL · 出海助手</div>
+    <h1>🖼️ App 图标多尺寸生成器</h1>
+    <p class="lead">上传一张 <b>1024×1024</b> 图标，一键生成 <b>iOS + Android</b> 上架所需的全部尺寸，打包 <b>ZIP</b> 下载。<b>纯浏览器本地处理，图片不会上传到任何服务器。</b></p>
+  </div>
+
+  <div class="form-box icon-tool">
+    <div class="icon-drop" id="dropZone">
+      <span class="dz-big">📤</span>
+      <div class="dz-title">点击选择图片，或拖拽到这里</div>
+      <div class="dz-sub">建议 1024×1024 PNG（非正方形会自动居中裁剪）</div>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp">
+    </div>
+
+    <div class="icon-actions">
+      <button class="primary" id="downloadZip" disabled>打包下载 ZIP</button>
+      <button class="ghost" id="resetBtn">重新选择</button>
+    </div>
+
+    <div class="icon-preview-wrap" id="previewWrap" style="display:none">
+      <div class="icon-preview-main">
+        <canvas id="mainCanvas" width="220" height="220"></canvas>
+        <div class="p-label">裁剪后主图预览</div>
+      </div>
+      <div class="icon-sizes" id="sizesGrid"></div>
+    </div>
+
+    <div class="icon-note" id="iconNote" style="display:none"></div>
+  </div>
+</main>
+
+<footer class="footer" id="siteFooter">
+  <div class="wrap footer-grid">
+    <section class="footer-brand">
+      <a class="footer-logo" href="../index.html">Fengyuegame</a>
+      <p>Independent games and playful ideas, made to bring a little fun to your day.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
+        <a href="https://twitter.com/" aria-label="Twitter">𝕏</a>
+        <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
+        <a href="https://www.youtube.com/" aria-label="YouTube">▶</a>
+      </div>
+    </section>
+    <section><h3>Explore Us</h3><a href="../about.html">About Us</a><a href="../projects.html">Collection</a><a href="../about.html">Features</a><a href="../projects.html">Games &amp; News</a><a href="../privacy.html">Privacy Policy</a></section>
+    <section><h3>Support</h3><a href="../about.html">Account</a><a href="mailto:fengyuegame@foxmail.com?subject=Fengyuegame%20Feedback">Feedback</a><a href="mailto:fengyuegame@foxmail.com">Support Center</a><a href="../projects.html">Our Games</a><a href="../tools.html">Quick Tools</a></section>
+    <section class="contact-column"><h3>Contact Us</h3><p>Question or feedback? We'd love to hear from you.</p><p>Contact us at:<br><a href="mailto:fengyuegame@foxmail.com">fengyuegame@foxmail.com</a></p><p>No.43, 4th Floor, Building C104, Binhai Xincun, Longhua District, Haikou City, Hainan Province</p></section>
+  </div>
+  <div class="wrap footer-legal"><span>Copyright © 2024 Fengyuegame.cn All Right Reserved.</span></div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="app-icon-generator.js"></script>
+</body>
+</html>

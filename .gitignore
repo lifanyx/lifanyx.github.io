@@ -1,0 +1,11 @@
+# WorkBuddy 项目数据目录（不提交）
+.workbuddy/
+
+# 后端是独立仓库（lifanyx/backend），不提交到前端仓库
+backend/
+jenkins/
+Jenkinsfile
+
+# 系统文件
+.DS_Store
+Thumbs.db
