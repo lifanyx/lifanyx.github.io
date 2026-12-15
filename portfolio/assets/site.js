@@ -24,12 +24,14 @@
     var storyLink = p.slug
       ? '<a class="project-link" href="projects/' + p.slug + '.html">Read the story →</a>'
       : '';
+    var linkLabel = p.linkLabel || 'App Store ↗';
+    var linkTarget = p.external === false ? '' : ' target="_blank" rel="noopener"';
     return '<article class="project-card">' +
       iconHtml +
       '<h3>' + p.name + '</h3>' +
       badges +
       '<p>' + p.desc + '</p>' +
-      '<div class="project-foot"><a class="project-link" href="' + p.url + '" target="_blank" rel="noopener">App Store ↗</a>' +
+      '<div class="project-foot"><a class="project-link" href="' + p.url + '"' + linkTarget + '>' + linkLabel + '</a>' +
       storyLink + '</div></article>';
   }
 
@@ -43,10 +45,15 @@
       var ptitle = document.getElementById('projectTitle');
       var pbadges = document.getElementById('projectBadges');
       if (ptitle) ptitle.textContent = project.name;
+      var detailUrl = project.url.indexOf('http') === 0 ? project.url : '../' + project.url;
       if (pbadges) pbadges.innerHTML = (project.category ? '<span class="tag">' + project.category + '</span>' : '') +
-        '<a class="project-link" href="' + project.url + '" target="_blank" rel="noopener">View on App Store ↗</a>';
+        '<a class="project-link" href="' + detailUrl + '"' +
+        (project.external === false ? '' : ' target="_blank" rel="noopener"') + '>' +
+        (project.linkLabel || 'View on App Store ↗') + '</a>';
       projectContent.innerHTML = (function () {
-        var html = '';
+        var html = project.cover
+          ? '<img class="project-cover" src="../' + project.cover + '" alt="' + project.name + ' cover">'
+          : '';
         var inList = false;
         project.story.forEach(function (block) {
           if (block.indexOf('## ') === 0) {

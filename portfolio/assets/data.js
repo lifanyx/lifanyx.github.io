@@ -9,6 +9,25 @@ window.SITE = {
 
 window.PROJECTS = [
   {
+    icon: "🕳️", img: "assets/games/everything-eater-3d-icon.jpg",
+    cover: "assets/games/everything-eater-3d-cover.jpg",
+    name: "Everything Eater 3D", slug: "everything-eater-3d", category: "Web Game",
+    desc: "Play as a tiny black hole and devour your way from a drop of water to the edge of the galaxy — 7 scale stages, 38 hand-built 3D species, evolution genes and a bilingual (中 / EN) interface, all running in the browser.",
+    url: "../games/everything-eater-3d/plus.html", linkLabel: "Play now →", external: false, featured: false,
+    story: [
+      "## Why I built it",
+      "Everything Eater 3D started from a simple itch: I wanted a game that felt like Katamari Damacy in three dimensions, but playable straight from a link with no install and no sign-up. You are a small black hole. Eat something smaller than you, grow, and suddenly the whole screen is your lunch.",
+      "## The core loop",
+      "The loop is pure escalation. You start at the micro scale, swallowing cells and spores, then move through a dewdrop garden, an afternoon living room, a neon city, islands, planetary orbit and finally the edge of space. Each of the 7 stages has its own 3D species, and the screen shows your current size against the real-world scale — from micrometres to astronomical units.",
+      "## Making it feel alive",
+      "Every creature is built procedurally from primitives and canvas textures, so all 38 species stay in one self-contained HTML file. Predators telegraph their attacks with warning arcs before they lunge, and larger objects block your path early on — which forces you to plan a route instead of just vacuuming everything. Evolution choices between stages grant a buff with a matching cost, so no run plays the same way twice.",
+      "## Lessons from the build",
+      "A browser game lives or dies on feel. Camera smoothing, dash FOV kick, hit-stop, particle bursts and sound all had to be tuned by actually playing the build. I also shipped a full Chinese / English toggle and a canvas-generated share card, because players are much more likely to send a link to a friend when their score looks good.",
+      "## Tech notes",
+      "It is plain Three.js (r160) with no build step and no runtime dependencies — the whole game ships as one static HTML file, so it works on any static host. Rendering uses instanced meshes and cached geometry, and the 2D HUD is a single overlay canvas drawn on top of the WebGL canvas."
+    ]
+  },
+  {
     icon: "🏙️", name: "City Builder", slug: "city-builder", category: "Casual",
     desc: "A casual city-building game where you grow a bustling skyline from a single block, one tap at a time.",
     url: "https://apps.apple.com/app/id6483942042", featured: true,
@@ -484,6 +503,7 @@ window.POSTS = [
 ];
 
 window.TOOLS = [
+  { icon: "🕳️", name: "万物吞噬 · Everything Eater 3D", desc: "从微尘吃到星海：拖动黑洞捕食进化，躲开巨物扑击，选择你的生存路线（3D 吞噬小游戏，中 / EN 双语，浏览器直接玩）。", url: "../games/everything-eater-3d/plus.html" },
   { icon: "🌏", name: "出海顾问 · AI 问答", desc: "App 上架、被拒申诉、ASO、变现的问题，直接问 AI 顾问（免费）。", url: "tools/chat-advisor.html" },
   { icon: "🎯", name: "ASO 关键词竞争力打分器", desc: "输入英文关键词，判断竞争难度与抢词机会，把 100 字符预算花在刀刃上。", url: "tools/keyword-scorer.html" },
   { icon: "🖼️", name: "App 图标多尺寸生成器", desc: "上传一张 1024px 图，一键导出 iOS + Android 全套图标尺寸 ZIP（纯本地处理）。", url: "tools/app-icon-generator.html" },

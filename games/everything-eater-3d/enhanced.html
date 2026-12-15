@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05101f">
+<meta name="description" content="万物吞噬 · Everything Eater 3D — 控制黑洞吞噬微观海洋里的生物，越吃越大。含冲刺/螺旋/星球技能、图鉴、连击、关卡、最高分。">
+<title>万物吞噬 · Everything Eater 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <!-- ===== 顶部栏 ===== -->
+  <div id="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <div class="planet-ring"></div>
+        <div class="planet-body"></div>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">万物吞噬</span>
+        <span class="brand-sub">EVERYTHING EATER</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="star-count"><span class="star">✦</span><span class="star-num" id="starCount">0</span></div>
+      <button class="round-btn" id="soundBtn" title="音效">🔊</button>
+      <button class="round-btn" id="pauseBtn" title="暂停">⏸</button>
+    </div>
+  </div>
+
+  <!-- ===== 关卡信息 + 进度条 ===== -->
+  <div id="levelInfo">
+    <div class="level-row">
+      <span class="level-name" id="levelName">01 微观之海</span>
+      <span class="level-size" id="sizeLabel">2.1<span class="um">μm</span></span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <!-- ===== 属性条 ===== -->
+  <div id="stats">
+    <div class="stat">
+      <span class="stat-icon">❤️</span>
+      <div class="stat-bar bar-heart"><div class="stat-fill" id="heartFill" style="width:100%"></div></div>
+      <span class="stat-num" id="heartNum">100</span>
+    </div>
+    <div class="stat">
+      <span class="stat-icon">🍎</span>
+      <div class="stat-bar bar-apple"><div class="stat-fill" id="appleFill" style="width:0%"></div></div>
+      <span class="stat-num" id="appleNum">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-icon">⚡</span>
+      <div class="stat-bar bar-bolt"><div class="stat-fill" id="boltFill" style="width:100%"></div></div>
+      <span class="stat-num" id="boltNum">100</span>
+    </div>
+    <div class="stat timer"><span class="stat-num" id="timer">0:00</span></div>
+  </div>
+
+  <!-- 图鉴按钮 -->
+  <button class="book-btn" id="bookBtn" title="图鉴">📖</button>
+
+  <!-- ===== 3D 画布 ===== -->
+  <div id="stage"></div>
+
+  <!-- 得分飘字 / 受伤红屏 -->
+  <div id="popups"></div>
+  <div id="hurtFlash"></div>
+
+  <!-- 连击提示 -->
+  <div id="combo" class="hide"></div>
+  <!-- 里程碑提示 -->
+  <div id="milestone" class="hide"></div>
+
+  <!-- 操作提示 -->
+  <div id="hint">拖动移动 · 自动捕食 ｜ 空格冲刺 · Q 螺旋 · E 星球</div>
+
+  <!-- ===== 底部操作区 ===== -->
+  <div id="bottomBar">
+    <button class="skill-btn" id="skill1Btn" title="螺旋吸附（40⚡）"><span class="skill-icon">🌀</span></button>
+    <button class="skill-btn" id="skill2Btn" title="星球吸星（60⚡）"><span class="skill-icon">🪐</span></button>
+    <div class="spacer"></div>
+    <button class="dash-btn" id="dashBtn" title="冲刺（25⚡ / 空格）"><span class="dash-arrow">≫</span><span class="dash-label">冲刺</span></button>
+  </div>
+
+  <!-- ===== 开始遮罩 ===== -->
+  <div id="overlay" class="show">
+    <div class="overlay-card">
+      <div class="overlay-emoji">🕳️</div>
+      <h1>万物吞噬</h1>
+      <p class="sub">潜入微观之海，吞噬一切比你小的生物，越吃越大。</p>
+      <ul class="howto">
+        <li><span>🖱️</span><span class="howto-txt">单指 / 鼠标拖动移动，或 <b>WASD</b> / 方向键</span></li>
+        <li><span>🕳️</span><span class="howto-txt">碰到更小的生物 → 自动吞噬并变大</span></li>
+        <li><span>💨</span><span class="howto-txt"><b>冲刺</b>（空格 / 按钮）短暂高速突进</span></li>
+        <li><span>🌀</span><span class="howto-txt"><b>螺旋</b>（Q）范围吸附 · <b>🪐星球</b>（E）广域吸星</span></li>
+        <li><span>❤️</span><span class="howto-txt">撞上更大的生物会 <b>掉血并被弹开</b>，血量归零则结束</span></li>
+        <li><span>🔥</span><span class="howto-txt">连续吞噬触发 <b>连击</b>，分数翻倍</span></li>
+      </ul>
+      <button id="startBtn" class="cta">开始吞噬</button>
+    </div>
+  </div>
+
+  <!-- ===== 暂停遮罩 ===== -->
+  <div id="pauseOverlay" class="hide">
+    <div class="overlay-card">
+      <h1>已暂停</h1>
+      <button id="resumeBtn" class="cta">继续游戏</button>
+      <button id="quitBtn" class="cta ghost-btn">重新开始</button>
+    </div>
+  </div>
+
+  <!-- ===== 胜利遮罩 ===== -->
+  <div id="winOverlay" class="hide">
+    <div class="overlay-card">
+      <div class="overlay-emoji">🌌</div>
+      <h1>你吞噬了整个微观世界！</h1>
+      <p class="sub" id="winStats"></p>
+      <button id="winRestart" class="cta">再来一局</button>
+    </div>
+  </div>
+
+  <!-- ===== 死亡遮罩 ===== -->
+  <div id="deadOverlay" class="hide">
+    <div class="overlay-card">
+      <div class="overlay-emoji">💀</div>
+      <h1>被大生物挡住了！</h1>
+      <p class="sub" id="deadStats"></p>
+      <button id="deadRestart" class="cta">重新挑战</button>
+    </div>
+  </div>
+
+  <!-- ===== 图鉴遮罩 ===== -->
+  <div id="bookOverlay" class="hide">
+    <div class="overlay-card book-card-wrap">
+      <h1>📖 生物图鉴</h1>
+      <p class="sub">吞噬过的生物会在这里永久解锁</p>
+      <div id="bookGrid"></div>
+      <button id="bookClose" class="cta">返回</button>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
